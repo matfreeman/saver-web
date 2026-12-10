@@ -1,0 +1,1333 @@
+{
+ "version": 1,
+ "updated_at": "2026-12-10T18:21:04+00:00",
+ "counts": {
+  "banks": 101,
+  "accounts": 338
+ },
+ "balances": [
+  1000,
+  5000,
+  10000,
+  25000,
+  50000,
+  100000,
+  250000
+ ],
+ "rankings": {
+  "1000": {
+   "any": [
+    {
+     "account": 0,
+     "total": 5.9,
+     "base": 2.75,
+     "bonus": 3.15,
+     "welcome": 0.6
+    },
+    {
+     "account": 1,
+     "total": 5.9,
+     "base": 0.9,
+     "bonus": 5.0,
+     "welcome": 0
+    },
+    {
+     "account": 2,
+     "total": 5.85,
+     "base": 0.05,
+     "bonus": 5.8,
+     "welcome": 0
+    },
+    {
+     "account": 3,
+     "total": 5.85,
+     "base": 0.05,
+     "bonus": 5.8,
+     "welcome": 0
+    },
+    {
+     "account": 4,
+     "total": 5.85,
+     "base": 0,
+     "bonus": 5.85,
+     "welcome": 0
+    },
+    {
+     "account": 5,
+     "total": 5.8,
+     "base": 0.1,
+     "bonus": 5.7,
+     "welcome": 0
+    },
+    {
+     "account": 6,
+     "total": 5.8,
+     "base": 0.05,
+     "bonus": 5.75,
+     "welcome": 0
+    },
+    {
+     "account": 7,
+     "total": 5.8,
+     "base": 0.01,
+     "bonus": 5.79,
+     "welcome": 0
+    },
+    {
+     "account": 8,
+     "total": 5.75,
+     "base": 5.75,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 9,
+     "total": 5.75,
+     "base": 0.5,
+     "bonus": 5.25,
+     "welcome": 0
+    }
+   ],
+   "no_conditions": [
+    {
+     "account": 8,
+     "total": 5.75,
+     "base": 5.75,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 10,
+     "total": 5.55,
+     "base": 5.55,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 11,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0.75
+    },
+    {
+     "account": 12,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 13,
+     "total": 5.49,
+     "base": 5.49,
+     "bonus": 0,
+     "welcome": 0.3
+    },
+    {
+     "account": 14,
+     "total": 5.4,
+     "base": 5.4,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 15,
+     "total": 5.35,
+     "base": 5.35,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 16,
+     "total": 5.3,
+     "base": 5.3,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 17,
+     "total": 5.3,
+     "base": 5.3,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 18,
+     "total": 5.25,
+     "base": 5.25,
+     "bonus": 0,
+     "welcome": 0
+    }
+   ]
+  },
+  "5000": {
+   "any": [
+    {
+     "account": 0,
+     "total": 5.9,
+     "base": 2.75,
+     "bonus": 3.15,
+     "welcome": 0.6
+    },
+    {
+     "account": 1,
+     "total": 5.9,
+     "base": 0.9,
+     "bonus": 5.0,
+     "welcome": 0
+    },
+    {
+     "account": 2,
+     "total": 5.85,
+     "base": 0.05,
+     "bonus": 5.8,
+     "welcome": 0
+    },
+    {
+     "account": 3,
+     "total": 5.85,
+     "base": 0.05,
+     "bonus": 5.8,
+     "welcome": 0
+    },
+    {
+     "account": 4,
+     "total": 5.85,
+     "base": 0,
+     "bonus": 5.85,
+     "welcome": 0
+    },
+    {
+     "account": 5,
+     "total": 5.8,
+     "base": 0.1,
+     "bonus": 5.7,
+     "welcome": 0
+    },
+    {
+     "account": 6,
+     "total": 5.8,
+     "base": 0.05,
+     "bonus": 5.75,
+     "welcome": 0
+    },
+    {
+     "account": 7,
+     "total": 5.8,
+     "base": 0.01,
+     "bonus": 5.79,
+     "welcome": 0
+    },
+    {
+     "account": 8,
+     "total": 5.75,
+     "base": 5.75,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 9,
+     "total": 5.75,
+     "base": 0.5,
+     "bonus": 5.25,
+     "welcome": 0
+    }
+   ],
+   "no_conditions": [
+    {
+     "account": 8,
+     "total": 5.75,
+     "base": 5.75,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 10,
+     "total": 5.55,
+     "base": 5.55,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 11,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0.75
+    },
+    {
+     "account": 12,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 13,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0.3
+    },
+    {
+     "account": 14,
+     "total": 5.4,
+     "base": 5.4,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 15,
+     "total": 5.35,
+     "base": 5.35,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 16,
+     "total": 5.3,
+     "base": 5.3,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 17,
+     "total": 5.3,
+     "base": 5.3,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 18,
+     "total": 5.25,
+     "base": 5.25,
+     "bonus": 0,
+     "welcome": 0
+    }
+   ]
+  },
+  "10000": {
+   "any": [
+    {
+     "account": 0,
+     "total": 5.9,
+     "base": 2.75,
+     "bonus": 3.15,
+     "welcome": 0.6
+    },
+    {
+     "account": 1,
+     "total": 5.9,
+     "base": 0.9,
+     "bonus": 5.0,
+     "welcome": 0
+    },
+    {
+     "account": 2,
+     "total": 5.85,
+     "base": 0.05,
+     "bonus": 5.8,
+     "welcome": 0
+    },
+    {
+     "account": 3,
+     "total": 5.85,
+     "base": 0.05,
+     "bonus": 5.8,
+     "welcome": 0
+    },
+    {
+     "account": 4,
+     "total": 5.85,
+     "base": 0,
+     "bonus": 5.85,
+     "welcome": 0
+    },
+    {
+     "account": 5,
+     "total": 5.8,
+     "base": 0.1,
+     "bonus": 5.7,
+     "welcome": 0
+    },
+    {
+     "account": 6,
+     "total": 5.8,
+     "base": 0.05,
+     "bonus": 5.75,
+     "welcome": 0
+    },
+    {
+     "account": 7,
+     "total": 5.8,
+     "base": 0.01,
+     "bonus": 5.79,
+     "welcome": 0
+    },
+    {
+     "account": 8,
+     "total": 5.75,
+     "base": 5.75,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 9,
+     "total": 5.75,
+     "base": 0.5,
+     "bonus": 5.25,
+     "welcome": 0
+    }
+   ],
+   "no_conditions": [
+    {
+     "account": 8,
+     "total": 5.75,
+     "base": 5.75,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 10,
+     "total": 5.55,
+     "base": 5.55,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 11,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0.75
+    },
+    {
+     "account": 12,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 13,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0.3
+    },
+    {
+     "account": 14,
+     "total": 5.4,
+     "base": 5.4,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 16,
+     "total": 5.3,
+     "base": 5.3,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 17,
+     "total": 5.3,
+     "base": 5.3,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 18,
+     "total": 5.25,
+     "base": 5.25,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 19,
+     "total": 5.2,
+     "base": 5.2,
+     "bonus": 0,
+     "welcome": 0
+    }
+   ]
+  },
+  "25000": {
+   "any": [
+    {
+     "account": 0,
+     "total": 5.9,
+     "base": 2.75,
+     "bonus": 3.15,
+     "welcome": 0.6
+    },
+    {
+     "account": 1,
+     "total": 5.9,
+     "base": 0.9,
+     "bonus": 5.0,
+     "welcome": 0
+    },
+    {
+     "account": 2,
+     "total": 5.85,
+     "base": 0.05,
+     "bonus": 5.8,
+     "welcome": 0
+    },
+    {
+     "account": 3,
+     "total": 5.85,
+     "base": 0.05,
+     "bonus": 5.8,
+     "welcome": 0
+    },
+    {
+     "account": 4,
+     "total": 5.85,
+     "base": 0,
+     "bonus": 5.85,
+     "welcome": 0
+    },
+    {
+     "account": 5,
+     "total": 5.8,
+     "base": 0.1,
+     "bonus": 5.7,
+     "welcome": 0
+    },
+    {
+     "account": 6,
+     "total": 5.8,
+     "base": 0.05,
+     "bonus": 5.75,
+     "welcome": 0
+    },
+    {
+     "account": 7,
+     "total": 5.8,
+     "base": 0.01,
+     "bonus": 5.79,
+     "welcome": 0
+    },
+    {
+     "account": 8,
+     "total": 5.75,
+     "base": 5.75,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 9,
+     "total": 5.75,
+     "base": 0.5,
+     "bonus": 5.25,
+     "welcome": 0
+    }
+   ],
+   "no_conditions": [
+    {
+     "account": 8,
+     "total": 5.75,
+     "base": 5.75,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 10,
+     "total": 5.55,
+     "base": 5.55,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 11,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0.75
+    },
+    {
+     "account": 12,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 13,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0.3
+    },
+    {
+     "account": 14,
+     "total": 5.4,
+     "base": 5.4,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 16,
+     "total": 5.3,
+     "base": 5.3,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 17,
+     "total": 5.3,
+     "base": 5.3,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 18,
+     "total": 5.25,
+     "base": 5.25,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 20,
+     "total": 5.21,
+     "base": 5.21,
+     "bonus": 0,
+     "welcome": 0
+    }
+   ]
+  },
+  "50000": {
+   "any": [
+    {
+     "account": 0,
+     "total": 5.9,
+     "base": 2.75,
+     "bonus": 3.15,
+     "welcome": 0.6
+    },
+    {
+     "account": 1,
+     "total": 5.9,
+     "base": 0.9,
+     "bonus": 5.0,
+     "welcome": 0
+    },
+    {
+     "account": 2,
+     "total": 5.85,
+     "base": 0.05,
+     "bonus": 5.8,
+     "welcome": 0
+    },
+    {
+     "account": 3,
+     "total": 5.85,
+     "base": 0.05,
+     "bonus": 5.8,
+     "welcome": 0
+    },
+    {
+     "account": 4,
+     "total": 5.85,
+     "base": 0,
+     "bonus": 5.85,
+     "welcome": 0
+    },
+    {
+     "account": 6,
+     "total": 5.8,
+     "base": 0.05,
+     "bonus": 5.75,
+     "welcome": 0
+    },
+    {
+     "account": 7,
+     "total": 5.8,
+     "base": 0.01,
+     "bonus": 5.79,
+     "welcome": 0
+    },
+    {
+     "account": 8,
+     "total": 5.75,
+     "base": 5.75,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 9,
+     "total": 5.75,
+     "base": 0.5,
+     "bonus": 5.25,
+     "welcome": 0
+    },
+    {
+     "account": 21,
+     "total": 5.75,
+     "base": 0.2,
+     "bonus": 5.55,
+     "welcome": 0
+    }
+   ],
+   "no_conditions": [
+    {
+     "account": 8,
+     "total": 5.75,
+     "base": 5.75,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 10,
+     "total": 5.55,
+     "base": 5.55,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 11,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0.75
+    },
+    {
+     "account": 12,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 13,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0.3
+    },
+    {
+     "account": 20,
+     "total": 5.41,
+     "base": 5.41,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 14,
+     "total": 5.4,
+     "base": 5.4,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 16,
+     "total": 5.3,
+     "base": 5.3,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 17,
+     "total": 5.3,
+     "base": 5.3,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 19,
+     "total": 5.2,
+     "base": 5.2,
+     "bonus": 0,
+     "welcome": 0
+    }
+   ]
+  },
+  "100000": {
+   "any": [
+    {
+     "account": 0,
+     "total": 5.9,
+     "base": 2.75,
+     "bonus": 3.15,
+     "welcome": 0.6
+    },
+    {
+     "account": 1,
+     "total": 5.9,
+     "base": 0.9,
+     "bonus": 5.0,
+     "welcome": 0
+    },
+    {
+     "account": 2,
+     "total": 5.85,
+     "base": 0.05,
+     "bonus": 5.8,
+     "welcome": 0
+    },
+    {
+     "account": 3,
+     "total": 5.85,
+     "base": 0.05,
+     "bonus": 5.8,
+     "welcome": 0
+    },
+    {
+     "account": 4,
+     "total": 5.85,
+     "base": 0,
+     "bonus": 5.85,
+     "welcome": 0
+    },
+    {
+     "account": 6,
+     "total": 5.8,
+     "base": 0.05,
+     "bonus": 5.75,
+     "welcome": 0
+    },
+    {
+     "account": 7,
+     "total": 5.8,
+     "base": 0.01,
+     "bonus": 5.79,
+     "welcome": 0
+    },
+    {
+     "account": 9,
+     "total": 5.75,
+     "base": 0.5,
+     "bonus": 5.25,
+     "welcome": 0
+    },
+    {
+     "account": 21,
+     "total": 5.75,
+     "base": 0.2,
+     "bonus": 5.55,
+     "welcome": 0
+    },
+    {
+     "account": 22,
+     "total": 5.75,
+     "base": 0.2,
+     "bonus": 5.55,
+     "welcome": 0
+    }
+   ],
+   "no_conditions": [
+    {
+     "account": 10,
+     "total": 5.55,
+     "base": 5.55,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 11,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0.75
+    },
+    {
+     "account": 20,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 12,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 13,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0.3
+    },
+    {
+     "account": 14,
+     "total": 5.4,
+     "base": 5.4,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 16,
+     "total": 5.3,
+     "base": 5.3,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 17,
+     "total": 5.3,
+     "base": 5.3,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 8,
+     "total": 5.25,
+     "base": 5.25,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 19,
+     "total": 5.2,
+     "base": 5.2,
+     "bonus": 0,
+     "welcome": 0
+    }
+   ]
+  },
+  "250000": {
+   "any": [
+    {
+     "account": 0,
+     "total": 5.9,
+     "base": 2.75,
+     "bonus": 3.15,
+     "welcome": 0.6
+    },
+    {
+     "account": 1,
+     "total": 5.9,
+     "base": 0.9,
+     "bonus": 5.0,
+     "welcome": 0
+    },
+    {
+     "account": 2,
+     "total": 5.85,
+     "base": 0.05,
+     "bonus": 5.8,
+     "welcome": 0
+    },
+    {
+     "account": 3,
+     "total": 5.85,
+     "base": 0.05,
+     "bonus": 5.8,
+     "welcome": 0
+    },
+    {
+     "account": 4,
+     "total": 5.85,
+     "base": 0,
+     "bonus": 5.85,
+     "welcome": 0
+    },
+    {
+     "account": 6,
+     "total": 5.8,
+     "base": 0.05,
+     "bonus": 5.75,
+     "welcome": 0
+    },
+    {
+     "account": 23,
+     "total": 5.75,
+     "base": 0.1,
+     "bonus": 5.65,
+     "welcome": 0
+    },
+    {
+     "account": 24,
+     "total": 5.75,
+     "base": 0.05,
+     "bonus": 5.7,
+     "welcome": 0
+    },
+    {
+     "account": 25,
+     "total": 5.75,
+     "base": 0,
+     "bonus": 5.75,
+     "welcome": 0
+    },
+    {
+     "account": 26,
+     "total": 5.65,
+     "base": 0.01,
+     "bonus": 5.64,
+     "welcome": 0
+    }
+   ],
+   "no_conditions": [
+    {
+     "account": 20,
+     "total": 5.56,
+     "base": 5.56,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 10,
+     "total": 5.55,
+     "base": 5.55,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 11,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0.75
+    },
+    {
+     "account": 12,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 13,
+     "total": 5.5,
+     "base": 5.5,
+     "bonus": 0,
+     "welcome": 0.3
+    },
+    {
+     "account": 14,
+     "total": 5.4,
+     "base": 5.4,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 16,
+     "total": 5.3,
+     "base": 5.3,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 17,
+     "total": 5.3,
+     "base": 5.3,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 8,
+     "total": 5.25,
+     "base": 5.25,
+     "bonus": 0,
+     "welcome": 0
+    },
+    {
+     "account": 27,
+     "total": 5.25,
+     "base": 5.25,
+     "bonus": 0,
+     "welcome": 0
+    }
+   ]
+  }
+ },
+ "accounts": [
+  {
+   "bank": "ING",
+   "product": "Savings Booster",
+   "conditions": [
+    "Grow balance by $100+"
+   ],
+   "url": "https://www.ing.com.au/savings/savings-booster.html",
+   "logo": "logos/ing.png",
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "Rabobank",
+   "product": "PremiumSaver",
+   "conditions": [
+    "Grow balance by $200+"
+   ],
+   "url": "https://myapplication.rabobank.com.au/apply?CONT=AU&PID=PREMIUM",
+   "logo": "logos/rabobank.png",
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "BOQ",
+   "product": "Smart Saver",
+   "conditions": [
+    "5+ transactions",
+    "Deposit $1,000 from another bank"
+   ],
+   "url": "https://application.boq.com.au/boq-forms/boq-bank-and-save/boq-apply-now",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "ME Bank",
+   "product": "HomeME",
+   "conditions": [
+    "Deposit $2,000 from another bank"
+   ],
+   "url": "https://application.mebank.com.au/me-form/me-bank-and-save/me-apply-now/",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "Up",
+   "product": "Saver",
+   "conditions": [
+    "5+ card purchases",
+    "No withdrawals"
+   ],
+   "url": "https://up.com.au/saving",
+   "logo": "logos/up.png",
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "MoveBank",
+   "product": "Growth Saver",
+   "conditions": [
+    "Deposit at least $200",
+    "No withdrawals"
+   ],
+   "url": null,
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "Virgin Money",
+   "product": "Boost Saver",
+   "conditions": [
+    "5+ card purchases",
+    "Deposit $1,000 from another bank"
+   ],
+   "url": "https://application.virginmoney.com.au/virginmoney-form/bank-and-save/apply-now/",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "People First Bank",
+   "product": "Dream Fund",
+   "conditions": [
+    "Grow your balance"
+   ],
+   "url": "https://www.peoplefirstbank.com.au/banking/savings-accounts/dream-fund",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "AMP",
+   "product": "GO Save",
+   "conditions": [],
+   "url": "https://www.amp.com.au/help-and-support/banking-faqs/amp-bank-go/download-amp-bank-go",
+   "logo": "logos/amp.png",
+   "needs_everyday_account": true,
+   "welcome_period": null
+  },
+  {
+   "bank": "Great Southern Bank",
+   "product": "Home Saver",
+   "conditions": [
+    "5+ card purchases",
+    "Deposit at least $2,000"
+   ],
+   "url": "https://www.greatsouthernbank.com.au/bank-and-save/savings-accounts/home-saver",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "Easystreet",
+   "product": "Flex Saver",
+   "conditions": [],
+   "url": "https://forms.easystreet.com.au/communityfirst/form/EasyStreetSavingsandMembershipForm/formperma/TE8S1NXL3nTJCXjT8UpM7Kz_vNk6gWm2VTXyf0C2Nqk",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "Bankwest",
+   "product": "Easy Saver",
+   "conditions": [],
+   "url": "https://www.bankwest.com.au/savings-accounts/high-interest",
+   "logo": null,
+   "needs_everyday_account": true,
+   "welcome_period": "4 months"
+  },
+  {
+   "bank": "Macquarie",
+   "product": "Savings Account",
+   "conditions": [],
+   "url": "https://www.macquarie.com.au/everyday-banking/savings-account.html",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "MyState Bank",
+   "product": "Hello Saver",
+   "conditions": [],
+   "url": "https://mystate.com.au/bank-accounts/saving-accounts/hello-saver-account/",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": "4 months"
+  },
+  {
+   "bank": "Bank of Sydney",
+   "product": "BOS Saver",
+   "conditions": [],
+   "url": "https://www.banksyd.com.au/bos-saver",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "ANZ Plus",
+   "product": "Flex Saver",
+   "conditions": [],
+   "url": "https://anz.com/plus/products",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "Great Southern Bank",
+   "product": "Everyday Saver",
+   "conditions": [],
+   "url": "https://www.greatsouthernbank.com.au/banking/savings-accounts/everyday-saver",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "ING",
+   "product": "Savings Accelerator",
+   "conditions": [],
+   "url": "https://www.ing.com.au/savings/savings-accelerator.html",
+   "logo": "logos/ing.png",
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "Community First Bank",
+   "product": "Santa Saver",
+   "conditions": [],
+   "url": "https://forms.communityfirst.com.au/communityfirst/form/CommunityFIrstBankAccountApplication/formperma/D6ZiLR6UD0OEEM_ri2MCzzM_Qbc0tjd22AsdodRAozA?Advertising=Productpages",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "BOQ",
+   "product": "Simple Saver",
+   "conditions": [],
+   "url": "https://application.boq.com.au/boq-forms/boq-bank-and-save/boq-apply-now",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "First Option Bank",
+   "product": "Save Account",
+   "conditions": [],
+   "url": "https://firstoptionbank.com.au/online-forms/",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "P&N Bank",
+   "product": "Savvy Saver",
+   "conditions": [
+    "Deposit at least $500",
+    "5+ card purchases"
+   ],
+   "url": "https://www.pnbank.com.au/bank-and-save/savings-accounts/savvy-saver/",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "bcu",
+   "product": "Boss Saver",
+   "conditions": [
+    "Deposit at least $500",
+    "5+ card purchases"
+   ],
+   "url": "https://www.bcu.com.au/everyday-banking/savings-accounts/boss-saver/",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "Defence Bank",
+   "product": "Max E Saver",
+   "conditions": [
+    "No withdrawals"
+   ],
+   "url": "https://join.defencebank.com.au",
+   "logo": "logos/defence-bank.svg",
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "Judo Bank",
+   "product": "Personal Savings",
+   "conditions": [
+    "Deposit at least $300"
+   ],
+   "url": "https://www.judo.bank/savings-accounts/personal-savings-account",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "Bank of us",
+   "product": "Spring Load",
+   "conditions": [
+    "Conditions apply"
+   ],
+   "url": "https://bankofus.com.au/online-application?refer=bank-accounts",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "Bank of Melbourne",
+   "product": "Incentive Saver",
+   "conditions": [
+    "Make a deposit",
+    "Grow balance by $50+"
+   ],
+   "url": "https://www.bankofmelbourne.com.au/personal/bank-accounts/savings-accounts/incentive-saver",
+   "logo": "logos/bank-of-melbourne.jpg",
+   "needs_everyday_account": false,
+   "welcome_period": null
+  },
+  {
+   "bank": "Police Credit Union",
+   "product": "Super MyWay",
+   "conditions": [],
+   "url": "https://www.policecu.com.au/product-type/savings-and-investment-accounts/",
+   "logo": null,
+   "needs_everyday_account": false,
+   "welcome_period": null
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+name: Build and deploy
+
+# Rebuilds the page from the collector's public file and publishes it to GitHub Pages.
+# The schedule follows the collector's (savings-data-engine/.github/workflows/daily.yml), in UTC.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "47 18 * * *"   # 30 minutes after the morning collection (5:17 am Sydney in summer)
+    - cron: "11 0 * * *"    # after the catch-up collection (~10:41 am Sydney)
+    - cron: "17 5 * * 1-5"  # after an RBA-day afternoon collection; otherwise the same data again
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          sudo apt-get install -y --no-install-recommends librsvg2-bin   # draws SVG logos as PNG
+          pip install -r requirements-dev.txt
+
+      - run: python -m pytest -q
+
+      - name: Build from the collector's public file
+        env:
+          DATA_BASE_URL: ${{ secrets.DATA_BASE_URL }}
+        run: |
+          if [ -z "$DATA_BASE_URL" ]; then
+            echo "::error::Add the DATA_BASE_URL secret (Settings > Secrets and variables > Actions); see README."
+            exit 1
+          fi
+          python build.py --out dist
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

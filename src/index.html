@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%SITE_NAME%: highest savings rates in Australia</title>
+<meta name="description" content="The highest savings account rates in Australia, ranked from each bank's official data and checked every morning. Independent, and not affiliated with any bank.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0B0A" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Highest savings rates in Australia">
+<meta property="og:description" content="Ranked from each bank's official data, checked every morning. Independent, and not affiliated with any bank.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Geist;src:url(fonts/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#FFFFFF;--ink:#0A0B0A;--muted:#5E635C;--dim:#6E736C;--detail:#3F443D;--product:#5E635C;
+  --line:#E6E7E3;--line-soft:#EEEFEB;--surface:#F4F5F2;--hover:#F6F7F4;
+  --pill-border:#DADCD6;--pill-hover:#B9BCB5;--tile-border:#E3E4E0;
+  --good:#3A7300;--live:#4DA000;--live-glow:rgba(77,160,0,.45);--focus:#0A0B0A;--mark:#0A0B0A;
+  --top-bg:#F6FCE6;--top-line:#DCEBB4;--top-label:#4B5A1F;
+  --chip-on-bg:#0A0B0A;--chip-on-ink:#FFFFFF;--tick-border:#8A8F88;--tick-on:#C8FF3C;--tick-mark:#0A0B0A
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0A0B0A;--ink:#F4F5F1;--muted:#9DA29B;--dim:#7D827C;--detail:#C9CCC6;--product:#B5BAB2;
+  --line:#2A2D2A;--line-soft:#1C1F1C;--surface:#141614;--hover:#121412;
+  --pill-border:#2A2D2A;--pill-hover:#40443F;--tile-border:transparent;
+  --good:#C8FF3C;--live:#C8FF3C;--live-glow:rgba(200,255,60,.55);--focus:#C8FF3C;--mark:#C8FF3C;
+  --top-bg:#12170A;--top-line:#2A3714;--top-label:#C8FF3C;
+  --chip-on-bg:#C8FF3C;--chip-on-ink:#0A0B0A;--tick-border:#6B706A;--tick-on:#0A0B0A;--tick-mark:#C8FF3C
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:960px;margin:0 auto;padding:20px clamp(16px,4vw,48px) 48px;display:flex;flex-direction:column;gap:clamp(28px,4vw,48px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;letter-spacing:-.03em}
+.mark{width:11px;height:11px;border-radius:3px;background:var(--mark);transform:rotate(45deg)}
+.updated{margin:0;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:12px;font-weight:500;color:var(--detail)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--live)}
+.dot.live{animation:live 2.2s ease-out infinite}
+.dot.stale{background:var(--dim)}
+@keyframes live{0%{box-shadow:0 0 0 0 var(--live-glow)}80%,100%{box-shadow:0 0 0 7px transparent}}
+@media (prefers-reduced-motion:reduce){.dot.live{animation:none}}
+.intro{display:flex;flex-direction:column;gap:24px}
+h1{margin:0;font-size:clamp(40px,4vw,56px);line-height:1.02;font-weight:600;letter-spacing:-.045em}
+.lede{margin:14px 0 0;max-width:540px;font-size:15px;line-height:1.5;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+.pill{position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;background:var(--bg);border:1px solid var(--pill-border)}
+.pill:hover{border-color:var(--pill-hover)}
+.pill label{font-size:13px;color:var(--muted)}
+.pill select{appearance:none;-webkit-appearance:none;height:42px;padding:0 22px 0 0;border:0;background:transparent;font-size:14px;font-weight:600;cursor:pointer}
+.pill select option{background:var(--bg);color:var(--ink)}
+.pill svg{position:absolute;right:14px;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--pill-border);background:var(--bg);font-size:14px;font-weight:600;cursor:pointer}
+.chip:hover{border-color:var(--pill-hover)}
+.tick{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--tick-border)}
+.tick svg{display:none}
+.chip[aria-pressed=true]{background:var(--chip-on-bg);border-color:var(--chip-on-bg);color:var(--chip-on-ink)}
+.chip[aria-pressed=true] .tick{background:var(--tick-on);border-color:var(--tick-on)}
+.chip[aria-pressed=true] .tick svg{display:block}
+.board-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:0 4px 10px;border-bottom:1px solid var(--line)}
+h2{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.hint{font-size:12px;color:var(--muted)}
+.rank{font-size:16px;font-weight:600;color:var(--dim)}
+.tile{flex:none;width:80px;height:48px;padding:7px 9px;border-radius:12px;background:#FFFFFF;border:1px solid var(--tile-border);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tile img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.tile .name{font-size:10.5px;font-weight:700;line-height:1.05;text-align:center;color:#0A0B0A}
+.top{margin:12px 0 4px;padding:20px;border-radius:20px;background:var(--top-bg);border:1px solid var(--top-line);display:flex;flex-direction:column;gap:16px}
+.top-label{display:flex;align-items:baseline;gap:12px}
+.top-label span+span{font-size:13px;font-weight:500;color:var(--top-label)}
+.top-main{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
+.who{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:14px}
+.top .tile{width:96px;height:56px;padding:8px 10px;border-radius:14px}
+.top .tile .name{font-size:12px}
+.who-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.who-bank{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.who-product{font-size:14px;color:var(--product)}
+.big{margin:0;font-size:clamp(48px,12vw,64px);line-height:.95;font-weight:700;letter-spacing:-.05em}
+.big small{margin-left:2px;font-size:.45em;letter-spacing:-.02em}
+.peryear{margin:4px 0 0;font-size:15px;font-weight:500;color:var(--detail)}
+.terms{padding-top:14px;border-top:1px solid var(--top-line);font-size:14px;line-height:1.45}
+.terms p{margin:0}
+.terms .cond{font-weight:600}
+.terms .miss{margin-top:4px;color:var(--muted)}
+.good{color:var(--good)!important}
+.go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--bg);border:1px solid var(--pill-border);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+.go:hover{border-color:var(--pill-hover)}
+.go svg{flex:none}
+ol{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid var(--line-soft)}
+.row{width:100%;display:grid;grid-template-columns:26px 80px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 4px;border:0;background:transparent;text-align:left;cursor:pointer}
+.row:hover{background:var(--hover)}
+.names{min-width:0;display:flex;flex-direction:column;gap:3px}
+.names b{font-size:15px;font-weight:600;line-height:1.25}
+.names b span{font-weight:400;color:var(--product)}
+.names .cond{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.rate{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.rate b{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.rate span{font-size:12px;color:var(--muted)}
+.detail{padding:0 4px 18px clamp(42px,10vw,134px);display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-size:13px;line-height:1.5;color:var(--detail)}
+.detail p{margin:0}
+.detail .extra{color:var(--muted)}
+.empty{padding:24px 4px;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;gap:16px 48px;font-size:12px;line-height:1.6;color:var(--muted)}
+footer p{margin:0;flex:1 1 320px}
+footer strong{font-weight:600;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<div class="brand"><span class="mark" aria-hidden="true"></span>%SITE_NAME%</div>
+<p class="updated"><span class="dot live" id="dot" aria-hidden="true"></span><span id="updated">Updated every morning</span></p>
+</header>
+
+<section class="intro">
+<div>
+<h1>Highest savings rates in Australia</h1>
+<p class="lede">We check %ACCOUNTS% accounts at %BANKS% banks every morning, straight from each bank's official data. Independent, and not affiliated with any bank.</p>
+</div>
+<div class="controls">
+<div class="pill">
+<label for="balance">Balance</label>
+<select id="balance">%OPTIONS%</select>
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<button type="button" class="chip" id="free" aria-pressed="false"><span class="tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5.2l2 2L8 3" fill="none" stroke="var(--tick-mark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No conditions</button>
+</div>
+</section>
+
+<section aria-labelledby="board">
+<div class="board-head">
+<h2 id="board" aria-live="polite">Top 10</h2>
+<span class="hint">Tap any row for details</span>
+</div>
+<div class="top" id="top"></div>
+<ol id="rows"></ol>
+<noscript><p class="empty">Turn on JavaScript to see the rates.</p></noscript>
+</section>
+
+<footer>
+<p><strong>How the ranking works.</strong> Accounts are ranked by the rate on your balance if you meet the conditions every month. Ties go to the account that pays more in a month you miss. Yearly amounts are estimates before tax.</p>
+<p>Showing accounts most adults can open; age-, job- and member-only accounts aren't included. Rates and logos come from each bank's open-banking (CDR) data. General information only, not financial advice.</p>
+</footer>
+</div>
+
+<script id="data" type="application/json">%DATA%</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("data").textContent);
+  var state = { bal: "%DEFAULT_BALANCE%", free: false };
+  var ARROW = '<svg aria-hidden="true" width="11" height="11" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function $(id) { return document.getElementById(id); }
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-AU"); }
+  function pct(n) { return n.toFixed(2) + "%"; }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function tile(a) {
+    var t = el("span", "tile");
+    var name = function () { t.textContent = ""; t.appendChild(el("span", "name", a.bank)); };
+    if (a.logo) {
+      var img = el("img");
+      img.alt = "";
+      img.decoding = "async";
+      img.onerror = name;
+      img.src = a.logo;
+      t.appendChild(img);
+    } else {
+      name();
+    }
+    return t;
+  }
+
+  function conditions(a) { return a.conditions.length ? a.conditions.join(" · ") : "No monthly conditions"; }
+
+  function extras(a, r) {
+    var x = [];
+    if (r.welcome > 0) x.push("New customers get an extra " + pct(r.welcome) +
+      (a.welcome_period ? " for the first " + a.welcome_period : " for a limited time") + ".");
+    if (a.needs_everyday_account) x.push("Also needs an everyday account with " + a.bank + ".");
+    return x.join(" ");
+  }
+
+  function link(a) {
+    var l = el("a", "go", a.bank + " website");
+    l.href = a.url;
+    l.target = "_blank";
+    l.rel = "noopener nofollow";
+    l.insertAdjacentHTML("beforeend", ARROW);
+    return l;
+  }
+
+  function renderTop(box, r, bal) {
+    var a = D.accounts[r.account];
+    box.textContent = "";
+    var label = el("div", "top-label");
+    label.appendChild(el("span", "rank", "1"));
+    label.appendChild(el("span", null, state.free ? "Highest rate with no conditions" : "Highest rate"));
+    box.appendChild(label);
+
+    var main = el("div", "top-main");
+    var who = el("div", "who");
+    who.appendChild(tile(a));
+    var text = el("div", "who-text");
+    text.appendChild(el("span", "who-bank", a.bank));
+    text.appendChild(el("span", "who-product", a.product));
+    who.appendChild(text);
+    main.appendChild(who);
+    var fig = el("div");
+    var big = el("p", "big", r.total.toFixed(2));
+    big.appendChild(el("small", null, "%"));
+    fig.appendChild(big);
+    fig.appendChild(el("p", "peryear", money(bal * r.total / 100) + " a year on " + money(bal)));
+    main.appendChild(fig);
+    box.appendChild(main);
+
+    var terms = el("div", "terms");
+    var hasCond = a.conditions.length > 0;
+    terms.appendChild(el("p", "cond" + (hasCond ? "" : " good"),
+      hasCond ? "Each month: " + a.conditions.join(" · ") : "No monthly conditions"));
+    terms.appendChild(el("p", "miss", r.bonus > 0 ? pct(r.base) + " in any month you miss"
+      : (a.needs_everyday_account ? "Also needs an everyday account with " + a.bank : "Same rate every month")));
+    if (r.welcome > 0) terms.appendChild(el("p", "miss", "New customers get an extra " + pct(r.welcome) +
+      (a.welcome_period ? " for the first " + a.welcome_period : " for a limited time") + "."));
+    box.appendChild(terms);
+    if (a.url) box.appendChild(link(a));
+  }
+
+  function renderRow(r, i, bal) {
+    var a = D.accounts[r.account];
+    var li = el("li");
+    var btn = el("button", "row");
+    btn.type = "button";
+    btn.setAttribute("aria-expanded", "false");
+    btn.appendChild(el("span", "rank", String(i + 2)));
+    btn.appendChild(tile(a));
+    var names = el("span", "names");
+    var b = el("b", null, a.bank + " ");
+    b.appendChild(el("span", null, a.product));
+    names.appendChild(b);
+    names.appendChild(el("span", "cond" + (a.conditions.length ? "" : " good"), conditions(a)));
+    btn.appendChild(names);
+    var rate = el("span", "rate");
+    rate.appendChild(el("b", null, pct(r.total)));
+    rate.appendChild(el("span", null, money(bal * r.total / 100) + "/yr"));
+    btn.appendChild(rate);
+    li.appendChild(btn);
+
+    var d = el("div", "detail");
+    d.hidden = true;
+    d.id = "detail-" + i;
+    btn.setAttribute("aria-controls", d.id);
+    d.appendChild(el("p", null, r.bonus > 0
+      ? pct(r.base) + " base + " + pct(r.bonus) + " bonus in months you meet the conditions."
+      : pct(r.total) + " with nothing to do each month."));
+    var x = extras(a, r);
+    if (x) d.appendChild(el("p", "extra", x));
+    if (a.url) d.appendChild(link(a));
+    li.appendChild(d);
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      d.hidden = open;
+    });
+    return li;
+  }
+
+  function render() {
+    var bal = Number(state.bal);
+    var list = D.rankings[state.bal][state.free ? "no_conditions" : "any"];
+    $("board").textContent = "Top " + list.length + (state.free ? " with no conditions on " : " on ") + money(bal);
+    var top = $("top"), rows = $("rows");
+    rows.textContent = "";
+    top.hidden = !list.length;
+    if (list.length) renderTop(top, list[0], bal);
+    list.slice(1).forEach(function (r, i) { rows.appendChild(renderRow(r, i, bal)); });
+  }
+
+  function updated() {
+    var t = new Date(D.updated_at);
+    if (isNaN(t)) return;
+    var now = new Date();
+    var day = function (d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+    var days = Math.round((day(now) - day(t)) / 864e5);
+    var time = t.toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" });
+    var date = t.toLocaleDateString("en-AU", { day: "numeric", month: "short" });
+    var text = days === 0 ? "Updated today, " + time : days === 1 ? "Updated yesterday, " + time : "Last updated " + date;
+    $("updated").textContent = text;
+    if (now - t > 48 * 36e5) $("dot").className = "dot stale";
+  }
+
+  $("balance").addEventListener("change", function (e) { state.bal = e.target.value; render(); });
+  $("free").addEventListener("click", function () {
+    state.free = !state.free;
+    this.setAttribute("aria-pressed", state.free ? "true" : "false");
+    render();
+  });
+  updated();
+  render();
+})();
+</script>
+</body>
+</html>
