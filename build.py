@@ -30,7 +30,7 @@ LOGO_PATH = re.compile(r"^logos/[a-z0-9-]+\.(png|jpg|gif|webp|svg)$")
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
 
-Image.MAX_IMAGE_PIXELS = 25_000_000
+Image.MAX_IMAGE_PIXELS = 100_000_000   # some banks publish huge logos (LCU: 12,850 x 5,217); still blocks bombs
 
 
 class BadData(ValueError):
