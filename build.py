@@ -21,9 +21,10 @@ from PIL import Image
 
 SITE_NAME = "Saver"
 DEFAULT_BALANCE = 10000
-FILE_VERSION = 1
-MIN_ROWS = 5                      # refuse to publish a page with fewer accounts than this at $10,000
-MAX_PAGE_BYTES = 120_000
+FILE_VERSION = 2
+GROUPS = {"young", "student", "senior", "group"}
+MIN_ROWS = 5                      # refuse to publish with fewer accounts most adults can open at $10,000
+MAX_PAGE_BYTES = 300_000          # about 160 KB today, under 30 KB as sent (compressed)
 LOGO_BOX = (320, 112)             # twice the largest tile the page draws
 LOGO_PATH = re.compile(r"^logos/[a-z0-9-]+\.(png|jpg|gif|webp|svg)$")
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -86,8 +87,11 @@ def check(data):
         url = a.get("url")
         logo = a.get("logo")
         conds = a.get("conditions") or []
+        groups = a.get("for") or []
         if not isinstance(conds, list) or len(conds) > 6:
             raise BadData(f"accounts[{i}].conditions invalid")
+        if not isinstance(groups, list) or not set(groups) <= GROUPS:
+            raise BadData(f"accounts[{i}].for invalid")
         period = a.get("welcome_period")
         accounts.append({
             "bank": _text(a.get("bank"), f"accounts[{i}].bank", 80),
@@ -96,34 +100,46 @@ def check(data):
             # only plain https links reach the page
             "url": url if isinstance(url, str) and url.startswith("https://") and len(url) < 400 else None,
             "logo": logo if isinstance(logo, str) and LOGO_PATH.match(logo) else None,
+            "for": sorted(set(groups)),
+            "who": _text(a["who"], f"accounts[{i}].who", 80) if a.get("who") else "",
+            "who_detail": _text(a["who_detail"], f"accounts[{i}].who_detail", 300) if a.get("who_detail") else "",
             "needs_everyday_account": bool(a.get("needs_everyday_account")),
             "welcome_period": _text(period, f"accounts[{i}].welcome_period", 40) if period else None,
         })
 
-    rankings = {}
-    for b in balances:
-        modes = (data.get("rankings") or {}).get(str(b))
-        if not isinstance(modes, dict):
-            raise BadData(f"rankings for {b} missing")
-        rankings[str(b)] = {}
-        for mode in ("any", "no_conditions"):
-            rows = modes.get(mode)
-            if not isinstance(rows, list) or len(rows) > 20:
-                raise BadData(f"rankings.{b}.{mode} invalid")
-            out = []
-            for j, r in enumerate(rows):
-                k = r.get("account")
-                if not isinstance(k, int) or not 0 <= k < len(accounts):
-                    raise BadData(f"rankings.{b}.{mode}[{j}].account invalid")
-                out.append({"account": k, **{f: _num(r.get(f, 0), f"rankings.{b}.{mode}[{j}].{f}")
-                                             for f in ("total", "base", "bonus", "welcome")}})
-            rankings[str(b)][mode] = out
-    if len(rankings[str(DEFAULT_BALANCE)]["any"]) < MIN_ROWS:
-        raise BadData(f"only {len(rankings[str(DEFAULT_BALANCE)]['any'])} accounts at ${DEFAULT_BALANCE:,}")
+    rates = data.get("rates")
+    if not isinstance(rates, list) or len(rates) != len(accounts):
+        raise BadData("rates missing or not one row per account")
+    clean_rates = []
+    for i, row in enumerate(rates):
+        if not isinstance(row, list) or len(row) != len(balances):
+            raise BadData(f"rates[{i}] should have one entry per balance")
+        out = []
+        for j, r in enumerate(row):
+            if r is None:
+                out.append(None)
+            elif isinstance(r, list) and len(r) == 4:
+                out.append([_num(v, f"rates[{i}][{j}]") for v in r])
+            else:
+                raise BadData(f"rates[{i}][{j}] invalid")
+        clean_rates.append(out)
+
+    order = {}
+    for j, b in enumerate(balances):
+        ranked = (data.get("order") or {}).get(str(b))
+        if not isinstance(ranked, list):
+            raise BadData(f"order for {b} missing")
+        if len(set(ranked)) != len(ranked) or not all(
+                isinstance(k, int) and 0 <= k < len(accounts) and clean_rates[k][j] for k in ranked):
+            raise BadData(f"order for {b} names an unknown account or one without a rate there")
+        order[str(b)] = ranked
+    general = [k for k in order[str(DEFAULT_BALANCE)] if not accounts[k]["for"]]
+    if len(general) < MIN_ROWS:
+        raise BadData(f"only {len(general)} accounts most adults can open at ${DEFAULT_BALANCE:,}")
     if not isinstance(data.get("updated_at"), str):
         raise BadData("updated_at missing")
     return {"updated_at": data["updated_at"], "counts": counts, "balances": balances,
-            "accounts": accounts, "rankings": rankings}
+            "accounts": accounts, "rates": clean_rates, "order": order}
 
 
 # --- logos ---------------------------------------------------------------------------------------
@@ -244,9 +260,10 @@ def main(argv=None):
         data, report, size = build(a.data, a.out)
     except BadData as e:
         sys.exit(f"The data file failed its checks, so nothing was built and the live site is unchanged: {e}")
-    top = data["rankings"][str(DEFAULT_BALANCE)]["any"]
+    bi = data["balances"].index(DEFAULT_BALANCE)
+    top = next(k for k in data["order"][str(DEFAULT_BALANCE)] if not data["accounts"][k]["for"])
     print(f"built {a.out}/index.html ({size:,} bytes): data from {data['updated_at']}, "
-          f"{len(data['accounts'])} accounts, top at ${DEFAULT_BALANCE:,}: {top[0]['total']}%; "
+          f"{len(data['accounts'])} accounts, top at ${DEFAULT_BALANCE:,}: {data['rates'][top][bi][0]}%; "
           f"logos {report['ok']} ok, {len(report['missing'])} missing {report['missing'] or ''}")
 
 

@@ -61,13 +61,13 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 h1{margin:0;font-size:clamp(40px,4vw,56px);line-height:1.02;font-weight:600;letter-spacing:-.045em}
 .lede{margin:14px 0 0;max-width:540px;font-size:15px;line-height:1.5;color:var(--muted)}
 .controls{display:flex;flex-wrap:wrap;gap:8px}
-.pill{position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;background:var(--bg);border:1px solid var(--pill-border)}
-.pill:hover{border-color:var(--pill-hover)}
-.pill label{font-size:13px;color:var(--muted)}
-.pill select{appearance:none;-webkit-appearance:none;height:42px;padding:0 22px 0 0;border:0;background:transparent;font-size:14px;font-weight:600;cursor:pointer}
-.pill select option{background:var(--bg);color:var(--ink)}
-.pill svg{position:absolute;right:14px;pointer-events:none}
-.chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--pill-border);background:var(--bg);font-size:14px;font-weight:600;cursor:pointer}
+.pick{position:relative;flex:1 1 150px;max-width:240px;height:56px;border-radius:14px;background:var(--bg);border:1px solid var(--pill-border)}
+.pick:hover{border-color:var(--pill-hover)}
+.pick label{position:absolute;left:14px;top:9px;font-size:11.5px;font-weight:500;color:var(--muted);pointer-events:none}
+.pick select{position:absolute;inset:0;width:100%;height:100%;padding:20px 34px 0 14px;border:0;border-radius:13px;background:transparent;font-size:15px;font-weight:600;cursor:pointer;appearance:none;-webkit-appearance:none}
+.pick select option{background:var(--bg);color:var(--ink)}
+.pick svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 18px 0 14px;border-radius:14px;border:1px solid var(--pill-border);background:var(--bg);font-size:14px;font-weight:600;cursor:pointer}
 .chip:hover{border-color:var(--pill-hover)}
 .tick{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--tick-border)}
 .tick svg{display:none}
@@ -104,7 +104,7 @@ h2{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
 .go svg{flex:none}
 ol{list-style:none;margin:0;padding:0}
 li{border-bottom:1px solid var(--line-soft)}
-.row{width:100%;display:grid;grid-template-columns:26px 80px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 4px;border:0;background:transparent;text-align:left;cursor:pointer}
+.row{width:100%;display:grid;grid-template-columns:30px 80px minmax(0,1fr) auto;align-items:center;gap:10px;padding:14px 4px;border:0;background:transparent;text-align:left;cursor:pointer}
 .row:hover{background:var(--hover)}
 .names{min-width:0;display:flex;flex-direction:column;gap:3px}
 .names b{font-size:15px;font-weight:600;line-height:1.25}
@@ -117,6 +117,16 @@ li{border-bottom:1px solid var(--line-soft)}
 .detail p{margin:0}
 .detail .extra{color:var(--muted)}
 .empty{padding:24px 4px;color:var(--muted);font-size:14px}
+.board{display:flex;flex-direction:column}
+.search{position:relative;margin-top:12px}
+.search input{width:100%;height:44px;padding:0 16px 0 42px;border-radius:999px;border:1px solid var(--pill-border);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--muted);opacity:1}
+.search input:hover{border-color:var(--pill-hover)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.more{align-self:center;margin-top:20px;height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--pill-border);background:var(--bg);font-size:14px;font-weight:600;cursor:pointer}
+.more:hover{border-color:var(--pill-hover)}
+.forwho{display:inline-block;margin:0 6px 2px 0;padding:1px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:11.5px;font-weight:600;line-height:1.5;color:var(--detail)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 footer{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;gap:16px 48px;font-size:12px;line-height:1.6;color:var(--muted)}
 footer p{margin:0;flex:1 1 320px}
 footer strong{font-weight:600;color:var(--ink)}
@@ -142,28 +152,45 @@ footer strong{font-weight:600;color:var(--ink)}
 <p class="lede">We check %ACCOUNTS% accounts at %BANKS% banks every morning, straight from each bank's official data. Independent, and not affiliated with any bank.</p>
 </div>
 <div class="controls">
-<div class="pill">
+<div class="pick">
 <label for="balance">Balance</label>
 <select id="balance">%OPTIONS%</select>
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<div class="pick">
+<label for="who">Open to</label>
+<select id="who">
+<option value="any" selected>Any adult</option>
+<option value="young">Young people</option>
+<option value="senior">Seniors</option>
+<option value="group">Group members</option>
+</select>
 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
 <button type="button" class="chip" id="free" aria-pressed="false"><span class="tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5.2l2 2L8 3" fill="none" stroke="var(--tick-mark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No conditions</button>
 </div>
 </section>
 
-<section aria-labelledby="board">
+<section class="board" aria-labelledby="board">
 <div class="board-head">
 <h2 id="board" aria-live="polite">Top 10</h2>
 <span class="hint">Tap any row for details</span>
 </div>
+<div class="search">
+<label for="q" class="sr">Search by bank or account name</label>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input id="q" type="search" placeholder="Search banks and accounts" autocomplete="off" spellcheck="false" maxlength="60">
+</div>
 <div class="top" id="top"></div>
 <ol id="rows"></ol>
+<p class="empty" id="empty" hidden></p>
+<button type="button" class="more" id="more" hidden></button>
 <noscript><p class="empty">Turn on JavaScript to see the rates.</p></noscript>
 </section>
 
 <footer>
 <p><strong>How the ranking works.</strong> Accounts are ranked by the rate on your balance if you meet the conditions every month. Ties go to the account that pays more in a month you miss. Yearly amounts are estimates before tax.</p>
-<p>Showing accounts most adults can open; age-, job- and member-only accounts aren't included. Rates and logos come from each bank's open-banking (CDR) data. General information only, not financial advice.</p>
+<p>"Any adult" shows accounts most adults can open; choose who it's for to add accounts limited by age or membership. Accounts whose rate we couldn't read clearly are left out. Rates and logos come from each bank's open-banking (CDR) data. General information only, not financial advice.</p>
 </footer>
 </div>
 
@@ -172,7 +199,10 @@ footer strong{font-weight:600;color:var(--ink)}
 (function () {
   "use strict";
   var D = JSON.parse(document.getElementById("data").textContent);
-  var state = { bal: "%DEFAULT_BALANCE%", free: false };
+  var A = D.accounts, R = D.rates, BI = {};
+  D.balances.forEach(function (b, j) { BI[b] = j; });
+  var DEFAULT = "%DEFAULT_BALANCE%", TOP = 10;
+  var state = { bal: DEFAULT, who: "any", free: false, q: "", all: false };
   var ARROW = '<svg aria-hidden="true" width="11" height="11" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function $(id) { return document.getElementById(id); }
@@ -192,6 +222,7 @@ footer strong{font-weight:600;color:var(--ink)}
       var img = el("img");
       img.alt = "";
       img.decoding = "async";
+      img.loading = "lazy";
       img.onerror = name;
       img.src = a.logo;
       t.appendChild(img);
@@ -201,15 +232,30 @@ footer strong{font-weight:600;color:var(--ink)}
     return t;
   }
 
-  function conditions(a) { return a.conditions.length ? a.conditions.join(" · ") : "No monthly conditions"; }
+  // One account's rate at the chosen balance, as {total, base, bonus, welcome}
+  function rateOf(i, bi) { var r = R[i][bi]; return { total: r[0], base: r[1], bonus: r[2], welcome: r[3] }; }
+
+  // What you must do each month at this balance: the bank's conditions, or none at all
+  function conditions(a, r) {
+    if (a.conditions.length) return { text: a.conditions.join(" · "), none: false };
+    if (r.bonus > 0) return { text: "Conditions apply", none: false };
+    return { text: "No monthly conditions", none: true };
+  }
+
+  function welcome(a, r) {
+    return r.welcome > 0 ? "New customers get an extra " + pct(r.welcome) +
+      (a.welcome_period ? " for the first " + a.welcome_period : " for a limited time") + "." : "";
+  }
 
   function extras(a, r) {
     var x = [];
-    if (r.welcome > 0) x.push("New customers get an extra " + pct(r.welcome) +
-      (a.welcome_period ? " for the first " + a.welcome_period : " for a limited time") + ".");
+    if (welcome(a, r)) x.push(welcome(a, r));
     if (a.needs_everyday_account) x.push("Also needs an everyday account with " + a.bank + ".");
+    if (a.who_detail) x.push("Who can join: " + a.who_detail);
     return x.join(" ");
   }
+
+  function forWho(a) { return a.who ? el("span", "forwho", a.who) : null; }
 
   function link(a) {
     var l = el("a", "go", a.bank + " website");
@@ -220,8 +266,8 @@ footer strong{font-weight:600;color:var(--ink)}
     return l;
   }
 
-  function renderTop(box, r, bal) {
-    var a = D.accounts[r.account];
+  function renderTop(box, i, bi, bal) {
+    var a = A[i], r = rateOf(i, bi);
     box.textContent = "";
     var label = el("div", "top-label");
     label.appendChild(el("span", "rank", "1"));
@@ -234,6 +280,7 @@ footer strong{font-weight:600;color:var(--ink)}
     var text = el("div", "who-text");
     text.appendChild(el("span", "who-bank", a.bank));
     text.appendChild(el("span", "who-product", a.product));
+    if (a.who) { var w = el("span"); w.appendChild(forWho(a)); text.appendChild(w); }
     who.appendChild(text);
     main.appendChild(who);
     var fig = el("div");
@@ -245,30 +292,31 @@ footer strong{font-weight:600;color:var(--ink)}
     box.appendChild(main);
 
     var terms = el("div", "terms");
-    var hasCond = a.conditions.length > 0;
-    terms.appendChild(el("p", "cond" + (hasCond ? "" : " good"),
-      hasCond ? "Each month: " + a.conditions.join(" · ") : "No monthly conditions"));
+    var c = conditions(a, r);
+    terms.appendChild(el("p", "cond" + (c.none ? " good" : ""), c.none ? c.text : "Each month: " + c.text));
     terms.appendChild(el("p", "miss", r.bonus > 0 ? pct(r.base) + " in any month you miss"
       : (a.needs_everyday_account ? "Also needs an everyday account with " + a.bank : "Same rate every month")));
-    if (r.welcome > 0) terms.appendChild(el("p", "miss", "New customers get an extra " + pct(r.welcome) +
-      (a.welcome_period ? " for the first " + a.welcome_period : " for a limited time") + "."));
+    if (welcome(a, r)) terms.appendChild(el("p", "miss", welcome(a, r)));
+    if (a.who_detail) terms.appendChild(el("p", "miss", "Who can join: " + a.who_detail));
     box.appendChild(terms);
     if (a.url) box.appendChild(link(a));
   }
 
-  function renderRow(r, i, bal) {
-    var a = D.accounts[r.account];
+  function renderRow(i, rank, bi, bal) {
+    var a = A[i], r = rateOf(i, bi);
     var li = el("li");
     var btn = el("button", "row");
     btn.type = "button";
     btn.setAttribute("aria-expanded", "false");
-    btn.appendChild(el("span", "rank", String(i + 2)));
+    btn.appendChild(el("span", "rank", String(rank)));
     btn.appendChild(tile(a));
     var names = el("span", "names");
     var b = el("b", null, a.bank + " ");
     b.appendChild(el("span", null, a.product));
     names.appendChild(b);
-    names.appendChild(el("span", "cond" + (a.conditions.length ? "" : " good"), conditions(a)));
+    var c = conditions(a, r);
+    if (a.who) { var w = el("span"); w.appendChild(forWho(a)); names.appendChild(w); }
+    names.appendChild(el("span", "cond" + (c.none ? " good" : ""), c.text));
     btn.appendChild(names);
     var rate = el("span", "rate");
     rate.appendChild(el("b", null, pct(r.total)));
@@ -295,16 +343,74 @@ footer strong{font-weight:600;color:var(--ink)}
     return li;
   }
 
-  function render() {
-    var bal = Number(state.bal);
-    var list = D.rankings[state.bal][state.free ? "no_conditions" : "any"];
-    $("board").textContent = "Top " + list.length + (state.free ? " with no conditions on " : " on ") + money(bal);
-    var top = $("top"), rows = $("rows");
-    rows.textContent = "";
-    top.hidden = !list.length;
-    if (list.length) renderTop(top, list[0], bal);
-    list.slice(1).forEach(function (r, i) { rows.appendChild(renderRow(r, i, bal)); });
+  // Accounts limited by age or membership show only when "Open to" picks that group
+  function openTo(a) {
+    if (!a.for.length) return true;
+    if (state.who === "any") return false;
+    return a.for.indexOf(state.who) >= 0 || (state.who === "young" && a.for.indexOf("student") >= 0);
   }
+
+  function norm(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+
+  function render() {
+    var bal = Number(state.bal), bi = BI[state.bal];
+    // the collector's ranking at this balance, narrowed by the filters; ranks count within it
+    var ranked = D.order[state.bal].filter(function (i) {
+      return openTo(A[i]) && (!state.free || conditions(A[i], rateOf(i, bi)).none);
+    });
+    var q = norm(state.q), shown;
+    if (q) {
+      shown = [];
+      ranked.forEach(function (i, k) {
+        if (norm(A[i].bank + " " + A[i].product).indexOf(q) >= 0) shown.push([i, k + 1]);
+      });
+    } else {
+      shown = ranked.slice(1, state.all ? ranked.length : TOP).map(function (i, k) { return [i, k + 2]; });
+    }
+
+    $("board").textContent = q
+      ? shown.length + (shown.length === 1 ? " match" : " matches") + " on " + money(bal)
+      : (state.all ? "All " + ranked.length + " accounts" : "Top " + Math.min(TOP, ranked.length)) + " on " + money(bal);
+    var top = $("top"), rows = $("rows"), empty = $("empty"), more = $("more");
+    top.hidden = !!q || !ranked.length;
+    if (!top.hidden) renderTop(top, ranked[0], bi, bal);
+    rows.textContent = "";
+    var frag = document.createDocumentFragment();
+    shown.forEach(function (x) { frag.appendChild(renderRow(x[0], x[1], bi, bal)); });
+    rows.appendChild(frag);
+    empty.hidden = !(q ? !shown.length : !ranked.length);
+    empty.textContent = q ? "Nothing matches “" + state.q.trim() + "” with these filters." : "No accounts match these filters.";
+    more.hidden = !!q || ranked.length <= TOP;
+    more.textContent = state.all ? "Show the top 10 only" : "See all " + ranked.length + " accounts";
+    $("q").placeholder = "Search " + ranked.length + " accounts by bank or name";
+  }
+
+  // The address keeps the view, so a search or filter can be bookmarked or shared
+  function readURL() {
+    var p = new URLSearchParams(location.search);
+    if (D.order[p.get("balance")]) state.bal = p.get("balance");
+    if (["young", "senior", "group"].indexOf(p.get("who")) >= 0) state.who = p.get("who");
+    state.free = p.get("free") === "1";
+    state.all = p.get("all") === "1";
+    state.q = (p.get("q") || "").slice(0, 60);
+    $("balance").value = state.bal;
+    $("who").value = state.who;
+    $("free").setAttribute("aria-pressed", state.free ? "true" : "false");
+    $("q").value = state.q;
+  }
+
+  function writeURL() {
+    var p = new URLSearchParams();
+    if (state.bal !== DEFAULT) p.set("balance", state.bal);
+    if (state.who !== "any") p.set("who", state.who);
+    if (state.free) p.set("free", "1");
+    if (state.all) p.set("all", "1");
+    if (state.q.trim()) p.set("q", state.q.trim());
+    var s = p.toString();
+    try { history.replaceState(null, "", s ? "?" + s : location.pathname); } catch (e) {}
+  }
+
+  function update() { render(); writeURL(); }
 
   function updated() {
     var t = new Date(D.updated_at);
@@ -314,7 +420,7 @@ footer strong{font-weight:600;color:var(--ink)}
     var days = Math.round((day(now) - day(t)) / 864e5);
     var time = t.toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" });
     var date = t.toLocaleDateString("en-AU", { day: "numeric", month: "short" });
-    var text = days === 0 ? "Updated today, " + time : days === 1 ? "Updated yesterday, " + time : "Last updated " + date;
+    var text = days <= 0 ? "Updated today, " + time : days === 1 ? "Updated yesterday, " + time : "Last updated " + date;
     $("updated").textContent = text;
     if (now - t > 48 * 36e5) $("dot").className = "dot stale";
   }
@@ -332,12 +438,25 @@ footer strong{font-weight:600;color:var(--ink)}
     theme(document.documentElement.getAttribute("data-theme") !== "dark", true);
   });
 
-  $("balance").addEventListener("change", function (e) { state.bal = e.target.value; render(); });
+  $("balance").addEventListener("change", function (e) { state.bal = e.target.value; update(); });
+  $("who").addEventListener("change", function (e) { state.who = e.target.value; update(); });
   $("free").addEventListener("click", function () {
     state.free = !state.free;
     this.setAttribute("aria-pressed", state.free ? "true" : "false");
-    render();
+    update();
   });
+  var typing;
+  $("q").addEventListener("input", function (e) {
+    state.q = e.target.value;
+    clearTimeout(typing);
+    typing = setTimeout(update, 120);
+  });
+  $("more").addEventListener("click", function () {
+    state.all = !state.all;
+    update();
+    if (!state.all) $("board").scrollIntoView({ block: "start" });
+  });
+  readURL();
   updated();
   render();
 })();

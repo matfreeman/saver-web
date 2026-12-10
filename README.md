@@ -14,8 +14,11 @@ data into `index.html`, so visitors' browsers only ever load this site's own fil
 collector (private) ──▶ public bucket: leaderboard.json + logos/ ──▶ build.py ──▶ dist/ ──▶ GitHub Pages
 ```
 
-- `src/index.html`: the page. Light by default; a switch in the header turns on dark mode and
-  remembers the choice on that device.
+- `src/index.html`: the page. Opens on the top 10 for a $10,000 balance; "See all" shows every
+  account, the search box finds a bank or account with its real rank, and "Open to" adds accounts
+  limited to young people, seniors or members of a group. The view is kept in the address
+  (`?balance=50000&who=senior&free=1&q=ing&all=1`) so it can be shared. Light by default; a switch
+  in the header turns on dark mode and remembers the choice on that device.
   Plain HTML, CSS and a little JavaScript; no framework, no cookies, no tracking, no third-party requests.
 - `build.py`: fetches the file, checks it (version, numbers in range, only `https://` links,
   at least 5 accounts at $10,000), turns logos into trimmed PNGs (SVG is drawn with `rsvg-convert`),

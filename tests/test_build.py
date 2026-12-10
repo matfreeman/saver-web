@@ -39,9 +39,11 @@ def test_builds_one_small_page_with_the_data_inside(built):
     assert size < build.MAX_PAGE_BYTES
     assert not re.search(r"%[A-Z_]+%", page)
     d = embedded(page)
-    assert d["rankings"]["10000"]["any"][0]["total"] == 5.9
-    assert d["accounts"][d["rankings"]["10000"]["any"][0]["account"]]["bank"] == "ING"
-    assert "338 accounts at 101 banks" in page
+    bi = d["balances"].index(10000)
+    general = [i for i in d["order"]["10000"] if not d["accounts"][i]["for"]]
+    assert d["accounts"][general[0]]["bank"] == "ING" and d["rates"][general[0]][bi][0] == 5.9
+    assert len(d["order"]["10000"]) > 250                 # everything is there for search and "See all"
+    assert re.search(r"We check \d+ accounts at \d+ banks", page)
     assert '<option value="10000" selected>$10,000</option>' in page
     for f in ("fonts/geist-latin-wght-normal.woff2", "fonts/OFL.txt", "favicon.svg", ".nojekyll"):
         assert (out / f).exists(), f
@@ -94,13 +96,22 @@ def test_text_cannot_break_out_of_the_data_script():
     assert embedded(page)["accounts"][0]["bank"] == "</script><script>alert(1)</script>"
 
 
+def _few_general(d):
+    """Keep only 3 accounts most adults can open at $10,000."""
+    keep = [i for i in d["order"]["10000"] if not d["accounts"][i]["for"]][:3]
+    d["order"]["10000"] = keep
+
+
 @pytest.mark.parametrize("breakage", [
-    lambda d: d.update(version=2),
-    lambda d: d["rankings"]["10000"].update(any=d["rankings"]["10000"]["any"][:3]),
-    lambda d: d["rankings"].pop("5000"),
-    lambda d: d["rankings"]["10000"]["any"][0].update(total=55.0),
-    lambda d: d["rankings"]["10000"]["any"][0].update(account=999),
+    lambda d: d.update(version=1),
+    _few_general,
+    lambda d: d["order"].pop("5000"),
+    lambda d: d["rates"][d["order"]["10000"][0]][2].__setitem__(0, 55.0),
+    lambda d: d["order"]["10000"].append(9999),
+    lambda d: d["order"]["10000"].append(d["order"]["10000"][0]),
+    lambda d: d["rates"].pop(),
     lambda d: d["accounts"][0].update(bank=""),
+    lambda d: d["accounts"][0].update({"for": ["vip"]}),
     lambda d: d.pop("counts"),
 ])
 def test_a_broken_file_stops_the_build(breakage):
@@ -124,7 +135,17 @@ def test_a_bad_file_leaves_the_previous_build_alone(tmp_path):
     assert (out / "index.html").read_text() == "yesterday"
 
 
+def test_order_may_not_name_an_account_without_a_rate_there():
+    d = fixture()
+    i = d["order"]["10000"][0]
+    d["rates"][i][d["balances"].index(10000)] = None
+    with pytest.raises(build.BadData):
+        build.check(d)
+
+
 def test_fixture_matches_the_collector_format():
     d = fixture()
-    assert set(d) == {"version", "updated_at", "counts", "balances", "rankings", "accounts"}
-    assert copy.deepcopy(build.check(d))["balances"] == [1000, 5000, 10000, 25000, 50000, 100000, 250000]
+    assert set(d) == {"version", "updated_at", "counts", "balances", "accounts", "rates", "order"}
+    c = build.check(copy.deepcopy(d))
+    assert c["balances"] == [1000, 5000, 10000, 25000, 50000, 100000, 250000]
+    assert {g for a in c["accounts"] for g in a["for"]} == {"young", "student", "senior", "group"}
