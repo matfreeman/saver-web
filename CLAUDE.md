@@ -19,5 +19,6 @@ Rules:
   put on screen with `textContent`. Never `innerHTML` with data. Only `https://` links get through.
 - This is a neutral leaderboard: no badges, awards or language that promotes a bank. The top
   account gets a taller panel, nothing more.
-- Light is the default; dark follows the visitor's device setting. Keep both in `src/index.html`'s
-  CSS variables, and check text contrast (4.5:1) in both.
+- Light is the default for everyone, whatever their device is set to. The switch in the header turns
+  dark mode on and remembers it on that device. Keep both themes in `src/index.html`'s CSS
+  variables, and check text contrast (4.5:1) in both.

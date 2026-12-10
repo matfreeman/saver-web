@@ -14,7 +14,8 @@ data into `index.html`, so visitors' browsers only ever load this site's own fil
 collector (private) ──▶ public bucket: leaderboard.json + logos/ ──▶ build.py ──▶ dist/ ──▶ GitHub Pages
 ```
 
-- `src/index.html`: the page. Light by default, dark when the visitor's device is set to dark.
+- `src/index.html`: the page. Light by default; a switch in the header turns on dark mode and
+  remembers the choice on that device.
   Plain HTML, CSS and a little JavaScript; no framework, no cookies, no tracking, no third-party requests.
 - `build.py`: fetches the file, checks it (version, numbers in range, only `https://` links,
   at least 5 accounts at $10,000), turns logos into trimmed PNGs (SVG is drawn with `rsvg-convert`),

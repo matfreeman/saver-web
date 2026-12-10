@@ -57,6 +57,13 @@ def test_page_names_no_database_and_loads_nothing_from_elsewhere(built):
         assert not re.match(r"^(https?:)?//", url), url
 
 
+def test_light_by_default_with_a_switch(built):
+    _, page, *_ = built
+    assert "prefers-color-scheme" not in page          # the device setting doesn't pick the theme
+    assert ':root[data-theme=dark]' in page and 'id="theme"' in page
+    assert '<meta name="color-scheme" content="light">' in page
+
+
 def test_logos_become_local_pngs_and_missing_ones_fall_back(built):
     out, page, data, report, _ = built
     by_bank = {a["bank"]: a["logo"] for a in embedded(page)["accounts"]}
