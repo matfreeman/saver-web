@@ -19,7 +19,7 @@ import urllib.request
 
 from PIL import Image
 
-SITE_NAME = "Saver"
+SITE_NAME = "Top Savings Accounts"
 DEFAULT_BALANCE = 10000
 FILE_VERSION = 2
 GROUPS = {"young", "student", "senior", "group"}
@@ -214,10 +214,11 @@ def embed(obj):
 def render(data):
     with open(os.path.join(SRC, "index.html"), encoding="utf-8") as f:
         page = f.read()
-    options = "".join(f'<option value="{b}"{" selected" if b == DEFAULT_BALANCE else ""}>${b:,}</option>'
-                      for b in data["balances"])
+    balances = "".join(f'<button type="button" class="seg-btn" data-bal="{b}" '
+                       f'aria-pressed="{"true" if b == DEFAULT_BALANCE else "false"}">${b:,}</button>'
+                       for b in data["balances"])
     values = {"%SITE_NAME%": SITE_NAME, "%ACCOUNTS%": f"{data['counts']['accounts']:,}",
-              "%BANKS%": f"{data['counts']['banks']:,}", "%OPTIONS%": options,
+              "%BANKS%": f"{data['counts']['banks']:,}", "%BALANCES%": balances,
               "%DEFAULT_BALANCE%": str(DEFAULT_BALANCE), "%DATA%": embed(data)}
     for token, value in values.items():
         if token not in page:
