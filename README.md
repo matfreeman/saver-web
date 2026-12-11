@@ -14,9 +14,14 @@ data into `index.html`, so visitors' browsers only ever load this site's own fil
 collector (private) ──▶ public bucket: leaderboard.json + logos/ ──▶ build.py ──▶ dist/ ──▶ GitHub Pages
 ```
 
-- `src/index.html`: the page. Opens on the top 10 for a $10,000 balance; "See all" shows every
-  account, the search box finds a bank or account with its real rank, and "Open to" adds accounts
-  limited to young people, seniors or members of a group. The view is kept in the address
+- `src/index.html`: the page ("Top Savings Accounts"). Opens on the top 20 for a $10,000 balance
+  (the top 8 on phones), carried on to the end of a tie, since equal rates share a rank; "Show all"
+  shows every account, the search box finds a bank or account with its real rank, "Who's opening it"
+  adds accounts limited to young people, seniors or members of a group, and "No monthly conditions"
+  keeps only accounts that pay their rate whatever you do. Any row opens to show how its rate is made
+  up, what it pays at every balance, who can open it and any welcome offer. "Compare with my rate"
+  is off by default; the visitor's rate is never stored or put in the address. On phones, compare,
+  filters and search sit behind one button. The view is kept in the address
   (`?balance=50000&who=senior&free=1&q=ing&all=1`) so it can be shared. Light by default; a switch
   in the header turns on dark mode and remembers the choice on that device.
   Plain HTML, CSS and a little JavaScript; no framework, no cookies, no tracking, no third-party requests.

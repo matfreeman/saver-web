@@ -6,6 +6,8 @@ import re
 import shutil
 import sys
 
+import subprocess
+
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -43,8 +45,8 @@ def test_builds_one_small_page_with_the_data_inside(built):
     general = [i for i in d["order"]["10000"] if not d["accounts"][i]["for"]]
     assert d["accounts"][general[0]]["bank"] == "ING" and d["rates"][general[0]][bi][0] == 5.9
     assert len(d["order"]["10000"]) > 250                 # everything is there for search and "See all"
-    assert re.search(r"We check \d+ accounts at \d+ banks", page)
-    assert '<option value="10000" selected>$10,000</option>' in page
+    assert re.search(r"[\d,]+ accounts at [\d,]+ banks", page)
+    assert 'data-bal="10000" aria-pressed="true">$10,000</button>' in page
     for f in ("fonts/geist-latin-wght-normal.woff2", "fonts/OFL.txt", "favicon.svg", ".nojekyll"):
         assert (out / f).exists(), f
 
@@ -149,3 +151,113 @@ def test_fixture_matches_the_collector_format():
     c = build.check(copy.deepcopy(d))
     assert c["balances"] == [1000, 5000, 10000, 25000, 50000, 100000, 250000]
     assert {g for a in c["accounts"] for g in a["for"]} == {"young", "student", "senior", "group"}
+
+
+def _script(page):
+    """The page's own JavaScript (the data script left out)."""
+    return page.split('<script id="data"')[1].split("</script>", 1)[1]
+
+
+def test_the_site_is_called_top_savings_accounts(built):
+    _, page, *_ = built
+    assert build.SITE_NAME == "Top Savings Accounts"
+    assert "<title>Top Savings Accounts: highest savings rates in Australia</title>" in page
+    assert page.count("<span>Top Savings Accounts</span>") == 2            # header and footer
+    assert "Highest savings rates" in page and "in Australia." in page
+
+
+def test_compare_is_off_by_default_and_the_rate_is_never_kept(built):
+    _, page, *_ = built
+    assert '<input class="sw-input" id="compare" type="checkbox" role="switch">' in page   # not checked
+    assert '<div id="yours-box" hidden>' in page
+    script = _script(page)
+    assert re.findall(r'localStorage\.setItem\("(\w+)"', page) == ["theme"]
+    address = script.split("function writeURL", 1)[1].split("function update", 1)[0]
+    assert "compare" not in address and "yours" not in address
+
+
+def test_features_left_out_until_the_owner_decides(built):
+    _, page, *_ = built
+    for gone in ("Get rate updates", 'type="email"', "Subscribe", "Copy link", "glow"):
+        assert gone not in page, gone
+
+
+def test_nothing_points_to_another_site_outside_the_data(built):
+    _, page, *_ = built
+    outside = page.split('<script id="data"')[0] + _script(page)
+    assert not re.search(r"https?://|//fonts|googleapis|gstatic", outside)
+    assert "fonts/geist-latin-wght-normal.woff2" in outside
+
+
+def test_data_reaches_the_screen_only_as_text(built):
+    _, page, *_ = built
+    script = _script(page)
+    assert "innerHTML" not in script and "outerHTML" not in script and "document.write" not in script
+    # the only markup written by script is the page's own fixed icons
+    assert re.findall(r"insertAdjacentHTML\(\"beforeend\", (\w+)\)", script) == ["svg"]
+    calls = re.findall(r"(?<!function )\bicon\([^;]*?, (\w+)\)", script)
+    assert calls and set(calls) <= {"ARROW", "CHEV", "TICK", "RING"}
+
+
+def _run_logic(page, tmp_path, checks):
+    """Run the page's ranking code (between its logic markers) in Node against the built data."""
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    logic = re.search(r"/\* logic:start.*?\*/(.*?)/\* logic:end \*/", page, re.S).group(1)
+    data = tmp_path / "data.json"
+    data.write_text(json.dumps(embedded(page)))
+    js = logic + "\nconst D = JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8'));\n" \
+        "const L = makeLogic(D);\n" + checks
+    out = subprocess.run([node, "-e", js, str(data)], capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0, out.stderr
+    return json.loads(out.stdout)
+
+
+def test_equal_rates_share_a_rank_and_the_cut_finishes_a_tie(built, tmp_path):
+    _, page, *_ = built
+    r = _run_logic(page, tmp_path, """
+const s = {bal: "10000", who: "any", free: false, q: "", all: false};
+const desk = L.view(s, 20), ph = L.view(s, 8);
+const all = L.view(Object.assign({}, s, {all: true}), 20);
+const name = (x) => D.accounts[x.i].bank;
+console.log(JSON.stringify({
+  top: desk.shown.slice(0, 3).map((x) => [name(x), x.rank, x.tie, !!x.tieUp, !!x.tieDown]),
+  desk: desk.shown.length, ph: ph.shown.length, total: desk.total,
+  afterDesk: all.shown[desk.shown.length] ? all.shown[desk.shown.length].rank : null,
+  lastDesk: desk.shown[desk.shown.length - 1].rank,
+  afterPh: all.shown[ph.shown.length] ? all.shown[ph.shown.length].rank : null,
+  lastPh: ph.shown[ph.shown.length - 1].rank,
+  order: all.shown.map((x) => x.i),
+  search: L.view(Object.assign({}, s, {q: "rabobank premium"}), 20).shown.map((x) => [name(x), x.rank, x.tie])
+}));""")
+    assert r["top"] == [["ING", 1, True, False, True], ["Rabobank", 1, True, True, False], ["BOQ", 3, True, False, True]]
+    assert r["desk"] >= 20 and r["ph"] >= 8
+    assert r["afterDesk"] != r["lastDesk"] and r["afterPh"] != r["lastPh"]    # never stops halfway through a tie
+    d = embedded(page)
+    assert r["order"] == [i for i in d["order"]["10000"] if not d["accounts"][i]["for"]]   # filters never reorder
+    assert r["search"] == [["Rabobank", 1, True]]                                         # search keeps the real rank
+
+
+def test_filters_narrow_without_reordering(built, tmp_path):
+    _, page, *_ = built
+    r = _run_logic(page, tmp_path, """
+const base = {bal: "10000", who: "any", free: false, q: "", all: true};
+const free = L.view(Object.assign({}, base, {free: true}), 20);
+const young = L.view(Object.assign({}, base, {who: "young"}), 20);
+const bi = L.BI["10000"];
+console.log(JSON.stringify({
+  freeOk: free.shown.every((x) => !D.accounts[x.i].conditions.length && !(D.rates[x.i][bi][2] > 0)),
+  freeN: free.shown.length,
+  youngFor: [...new Set(young.shown.map((x) => D.accounts[x.i].for.join("+")))].sort(),
+  youngOrder: young.shown.map((x) => x.i),
+  open: [L.openTo({for: ["student"]}, "young"), L.openTo({for: ["young"]}, "any"), L.openTo({for: []}, "senior")],
+  yours: ["0.10", "5,5", "25", "abc", "", "-1"].map(L.yours)
+}));""")
+    assert r["freeOk"] and r["freeN"] > 0
+    assert "" in r["youngFor"] and any("young" in f for f in r["youngFor"])
+    assert all("senior" not in f or "young" in f for f in r["youngFor"])
+    d = embedded(page)
+    assert r["youngOrder"] == [i for i in d["order"]["10000"] if i in set(r["youngOrder"])]
+    assert r["open"] == [True, False, True]
+    assert r["yours"] == [0.1, 5.5, None, None, None, None]
