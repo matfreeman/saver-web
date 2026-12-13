@@ -163,7 +163,8 @@ def test_the_site_is_called_top_savings_accounts(built):
     assert build.SITE_NAME == "Top Savings Accounts"
     assert "<title>Top Savings Accounts: highest savings rates in Australia</title>" in page
     assert page.count("<span>Top Savings Accounts</span>") == 2            # header and footer
-    assert "Highest savings rates" in page and "in Australia." in page
+    assert '<span class="l1">Aussie Saver Accounts</span> <span class="l2">Ranked</span>' in page
+    assert '<meta property="og:title" content="Aussie Saver Accounts Ranked">' in page
 
 
 def test_compare_is_off_by_default_and_the_rate_is_never_kept(built):
