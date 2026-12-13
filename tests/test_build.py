@@ -182,6 +182,14 @@ def test_features_left_out_until_the_owner_decides(built):
         assert gone not in page, gone
 
 
+def test_no_promises_that_would_rule_out_earning_from_it_later(built):
+    """The owner may earn from the site one day, so the page makes no promise against that."""
+    _, page, *_ = built
+    words = page.split('<script id="data"')[0].lower()
+    for promise in ("affiliated", "independent", "referral", "nothing else", "ranked by rate only"):
+        assert promise not in words, promise
+
+
 def test_nothing_points_to_another_site_outside_the_data(built):
     _, page, *_ = built
     outside = page.split('<script id="data"')[0] + _script(page)
